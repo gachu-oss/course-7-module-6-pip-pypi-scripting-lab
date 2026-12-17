@@ -153,9 +153,10 @@ These scripting and packaging skills are essential for building automation tools
 
 ```text
 .
+├── generate_log.py          # generate_log() and fetch_data() CLI automation tool
 ├── lib/
 │   ├── __init__.py
-│   └── generate_log.py      # generate_log() and fetch_data() CLI automation tool
+│   └── generate_log.py      # Re-exports generate_log helpers for lib.generate_log imports
 ├── testing/
 │   ├── __init__.py
 │   └── test_generate_log.py # Pytest suite for generate_log()
@@ -169,7 +170,7 @@ These scripting and packaging skills are essential for building automation tools
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-python lib/generate_log.py
+python generate_log.py
 ```
 
 This fetches a sample post title from JSONPlaceholder and writes `log_YYYYMMDD.txt` in the current directory.
