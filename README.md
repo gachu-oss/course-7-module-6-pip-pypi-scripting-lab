@@ -146,3 +146,37 @@ After completing this lab, you will:
 ✅ Structure projects for portability and collaboration
 
 These scripting and packaging skills are essential for building automation tools and working in modern Python development workflows.
+
+---
+
+## Project Structure & Usage
+
+```text
+.
+├── lib/
+│   ├── __init__.py
+│   └── generate_log.py      # generate_log() and fetch_data() CLI automation tool
+├── testing/
+│   ├── __init__.py
+│   └── test_generate_log.py # Pytest suite for generate_log()
+├── requirements.txt         # Pinned runtime dependencies
+└── pytest.ini
+```
+
+### Run the Script
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python lib/generate_log.py
+```
+
+This fetches a sample post title from JSONPlaceholder and writes `log_YYYYMMDD.txt` in the current directory.
+
+### Run the Tests
+
+```bash
+pip install pytest
+pytest
+```
